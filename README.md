@@ -33,6 +33,97 @@ The final working path is a combination of:
 
 ---
 
+## What to install (complete checklist)
+
+This is the exact set of parts and software needed to reproduce the working **J6 HDMI** output on a CMP 50HX. Everything else on the board stays as-is.
+
+### A. Hardware — parts to add / replace on the board
+
+**Mandatory PHY bias (CMP leaves it unpopulated):**
+- **R1365 — 1.00 kΩ 0402** between `IFPC_RSET` (G1.BK27) and GND. **Without R1365 there is no TMDS output at all.** (Two 2 kΩ 0402 in parallel = 1.0 kΩ was used as a temporary equivalent.)
+
+**J6 HDMI connector and TMDS path:**
+- **J6** — HDMI 19-pin SMD connector.
+- **C2080–C2087** — 8× **0.1 µF 0402 X7R** (TMDS AC coupling).
+- **R1621–R1628** — 8× **5.6 Ω 0402** (series damping; reference is 6.04 Ω; 0 Ω solder bridges work for the initial test, 5.6 Ω recommended for 1440p120/144).
+- **R1591–R1598** — 8× **510 Ω 0402** (TMDS pulldowns; reference 499 Ω).
+- **LB805–LB812** — 8× **BLM15AG601SN1D 0402 ferrite beads** (bias rail beads to `HDMI_PD_1`).
+- **Q851** — **2N7002** (`702`) SOT-23 N-MOS: G=`NV3V3`, S=`GND`, D=`HDMI_PD_1` (pulls the 510 Ω pulldown rail to GND).
+- **Q860** — **2N7002** (`702`) SOT-23 N-MOS (HPD level shifter).
+
+**DDC / AUX / mode pass transistors and ESD:**
+- **Q839, Q840** — 2× **2N7002DW** (SOT-363/SC-70-6) dual N-MOS pass/level-shift pair.
+- **D816, D817** — 2× **BESD0P2RF-02LRH** (DFN1006 bidirectional ESD; **no polarity, either orientation**).
+- **C2046, C2055** — 2× **0.1 µF 0402**.
+- **C2054, C2056** — 2× **10 nF (0.01 µF) 0402**.
+- **C2121** — 1× **100 pF 0402**.
+- **C2114, C2122** — 2× **180 pF 0402** (reference 220 pF; 180 pF is fine).
+
+**Bias / pull-up / pull-down resistors (all 0402 unless noted):**
+- **R1582, R1583** — 2× **2 kΩ** (DDC pull-ups to DDC_5V).
+- **R1589, R1590** — 2× **100 kΩ** (weak DDC bias).
+- **R1566** — **10 kΩ** (Q839/Q840 gate pull-up to 12 V; with R4030 forms divider).
+- **R4030** — **100 kΩ** (Q839/Q840 gate pulldown).
+- **R1543, R1526** — 2× **10 kΩ** (Q-side AUX bias to 3V3).
+- **R1631** — **10 kΩ** (DP_AUX_PROT pull-up; present in working setup).
+- **R1644** — **10 kΩ** (GPIO27/HPD pull-up to 1V8_AON — **must be present** for HPD).
+- **R1647, R1648** — 2× **100 kΩ** (Q860 HPD gate bias).
+- **R1634** — **0 Ω 0603** (HPD series link).
+
+**Already present on the CMP PCB (do not install again):**
+- `U825` (DDC_5V switch), `C2116` 10 µF 0805, `C2112` 4.7 µF 0603, `C2108` 220 pF, `R1612` 0 Ω, `Q858`, `R1641`, `R1643`.
+
+**Do NOT install / remove if present:**
+- **Q841 — remove / do not populate.**
+- **R1520, R1546 — remove / do not populate.**
+  - Why: `Q841` + `R1631` + `R1543/R1526` pull GPU `IFPC_AUX/AUX*` strap pins high during boot; the VBIOS then does not run (`GFW=0xBADF5108`, Windows Code 43). Q841 is DP AUX protection, not needed for HDMI TMDS. R1520/R1546 are 100 kΩ on those same GPU AUX pins.
+- **DNP:** `Q845`, `Q852`, `R1575`, `R1605`, `R1559`, `R1524`, `R1536`, `R1533`, `R1525`, `R1390`, `R4019`, `R1618`, `U819`, `U820`.
+- **R1367** (1 kΩ, IFPAB_RSET) — not needed for J6.
+- **R1368** (1 kΩ, IFPEF_RSET) — **needed later for J3 DisplayPort**, not for J6 HDMI.
+
+### B. Software — what to install
+
+1. **UEFI: HS51** (`uefi/hs51/50HXUNLK_HS51.EFI`, SHA256 `AEA68A0A9111502EB5D7A27568FB66613CE660F33D4FF5DB5B7176C1321537F8`)
+   - Backup existing ESP `\EFI\50HX\50HXUNLK.EFI` and copy HS51 there as `\EFI\50HX\50HXUNLK.EFI`.
+   - Add/keep a UEFI boot entry pointing to `\EFI\50HX\50HXUNLK.EFI` and boot it (or select it from the boot menu). It must run before Windows.
+   - Do **not** put compute SS0/SS1 unlock in EFI; that stays in Windows (`win_gen2_kick.py`).
+
+2. **VBIOS software override v2** (`vbios/cmp50hx_vbios_override_v2.bin`, 328 704 B, SHA256 `bfc04dd48d46dc14577b179f57735c64ffd2df361cae1e422391e2a4156cfdab`)
+   - SPI VBIOS stays **original** — never reflash SPI for this route.
+   - Run elevated: `powershell -ExecutionPolicy Bypass -File windows\apply_vbios_override_stageA2_test.ps1 -Execute` (edit `$VbiosPath`/paths to your folder first). This writes `vbios` REG_BINARY to GPU class key `0003` and the Stage A2 RM keys (`EnableGpuFirmware=1`, `RMEnableIMP=0`, `RmDisableDisplayMux=17`, `RMDisableDispNotifyCfgCmd=1`, `RmDisableOptimalPowerForPadlinkPll=1`, `RMDisableDispClkDisablement=1`, `RmDisableHdcp22=1`, `RMI2cValidatedPortMask=0x3FF`, `RMI2cRevalidateDdcPortWAR=1`, etc.).
+   - Cold boot (full power off/on or full restart) once after applying.
+
+3. **Windows Step-5B replay** (`windows/win_step5b_replay.py`)
+   - After every Windows boot, run elevated: `python C:\TEST\win_step5b_replay.py --execute`
+   - Needed because full GSP-RM resets `E8C0/E8D0` during Windows driver init; this re-locks DispPLL and re-runs UPHY calibration (volatile).
+   - The script path `C:\TEST` and helper driver paths assume the layout used in this project; edit paths if yours differ.
+
+4. **UPHY HDMI switch** (`windows/win_uphy_hdmi_switch.py`)
+   - After replay, run elevated: `python C:\TEST\win_uphy_hdmi_switch.py`
+   - Sets `0x611754: 0xA0000000 → 0xA2000001` (PADLINK_F switch mode = HDMI).
+
+5. **Optional / related (not required for image):**
+   - `windows/win_gen2_kick.py` from the earlier Gen2/SS work: Gen2 x16 + volatile SS0/SS1 compute unlock at Windows startup. Display works without it, but the card otherwise stays Gen1 and at reduced SM clock/speed selectors.
+   - `windows/win_pdisp_v2_read_fixed.py` and `win_hdmi_extra_probe.py` — read-only diagnostics.
+
+### Quick install order
+
+1. Solder the hardware list above; **make sure Q841 / R1520 / R1546 are not populated** and **R1365 = 1 kΩ is populated**.
+2. Deploy HS51 to ESP; boot through it with the monitor on J6 HDMI.
+3. Apply the VBIOS v2 override + Stage A2 keys; **cold boot**.
+4. Run `win_step5b_replay.py --execute`.
+5. Run `win_uphy_hdmi_switch.py`.
+6. Windows should show KG277R on the NVIDIA adapter at **2560×1440 @ 143/144 Hz**.
+
+### Known limitations
+
+- The Windows replay/UPHY switch is **volatile** (full reboot resets it); currently must be re-run per boot. A permanent solution (startup task / host-RM driver patch / GSP patch) is future work.
+- `R1621–R1628` in the tested build are 0 Ω solder bridges; replace with 5.6 Ω for better signal integrity, especially above 1440p60.
+- J3 DisplayPort (2K 245 Hz) is **active work in progress**: needs J3 connector, DP BOM and **R1368 = 1 kΩ** (`IFPEF_RSET`).
+- Tested on Windows 11 with driver 621.47 (32.0.16.2147). Other driver versions may need re-validation.
+
+---
+
 ## Why the CMP 50HX has no display by default
 
 On this card:
@@ -169,6 +260,14 @@ The replay is volatile (full reboot resets it). For permanent operation, either 
 3. Install the `vbios` override + JSON keys from `windows/apply_vbios_override_stageA2_test.ps1 -Execute` (cold boot).
 4. Run `python C:\TEST\win_step5b_replay.py --execute` and `python C:\TEST\win_uphy_hdmi_switch.py`.
 5. Connect KG277R to J6 HDMI; select 2560×1440 @ 144 Hz.
+
+---
+
+## Proof / Gallery
+
+![Windows 11 display settings — KG277R on NVIDIA RTX 2080 Ti (CMP 50HX), 2560×1440 @ 144 Hz](media/windows_1440p144_nvidia_proof.png)
+
+*Windows display settings: KG277R on display 2 / NVIDIA adapter, 2560×1440, 144 Hz, 8-bit RGB; Device Manager and GPU-Z show the CMP 50HX (TU102, 10 GB) as RTX 2080 Ti with no errors. Screenshot to be added as `media/windows_1440p144_nvidia_proof.png`.*
 
 ---
 
