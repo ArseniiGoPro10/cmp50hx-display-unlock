@@ -204,9 +204,14 @@ CMP 50HX (TU102) adaptation, J6 hardware bring-up, R1365 bias fix, VBIOS v2 over
 
 ## Donate / Благотворительность
 
-If this work helped you, donations are welcome:
+If this work helped you, donations are welcome. Full details in [`DONATE.md`](DONATE.md):
 
-> **TODO: donation details (crypto addresses / card / Boosty / GitHub Sponsors) will be inserted here.**
+- **USDT TON:** `UQBj5ND0wIPFfTkq-xuo09KuSTye3PURbiiut5s-GTdr0-GE`
+- **TRON (TRC20):** `TS92vPemewJacx63x9ruk8mG3wj67TVaC5`
+- **Ethereum (ERC20):** `0xeE6aC38c70Af31A88F25C2b1f215C036275D672d`
+- **BNB Smart Chain (BEP20):** `0xeE6aC38c70Af31A88F25C2b1f215C036275D672d`
+- **Solana (SOL):** `5RTnqtF2MSn5LCsooP2R6Gi4pPgKWw6MbdpyL3PQF12u`
+- **Сбербанк СБП / Озон СБП (другие банки сейчас не активны):** `79632177850`
 
 ---
 
