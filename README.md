@@ -265,9 +265,25 @@ The replay is volatile (full reboot resets it). For permanent operation, either 
 
 ## Proof / Gallery
 
+### Windows: KG277R on NVIDIA CMP 50HX, 2560×1440 @ 144 Hz
+
 ![Windows 11 display settings — KG277R on NVIDIA RTX 2080 Ti (CMP 50HX), 2560×1440 @ 144 Hz](media/windows_1440p144_nvidia_proof.png)
 
-*Windows display settings: KG277R on display 2 / NVIDIA adapter, 2560×1440, 144 Hz, 8-bit RGB; Device Manager and GPU-Z show the CMP 50HX (TU102, 10 GB) as RTX 2080 Ti with no errors. Screenshot to be added as `media/windows_1440p144_nvidia_proof.png`.*
+*Windows display settings: KG277R on display 2 / NVIDIA GeForce RTX 2080 Ti (CMP 50HX), 2560×1440, 144 Hz, 8-bit RGB. Device Manager shows the NVIDIA adapter without errors; GPU-Z reports TU102, 10 GB GDDR6, 320-bit, driver 621.47.*
+
+### Hardware photos
+
+| Card installed / J6 HDMI cable | PCB back side |
+|---|---|
+| ![Card installed with HDMI cable in J6](media/installed_j6_hdmi.jpg) | ![PCB back side](media/board_back.jpg) |
+
+| PCB close-up | GPU front / cooler |
+|---|---|
+| ![PCB close-up](media/board_pcb.jpg) | ![Card front with cooler](media/card_front.jpg) |
+
+| J6 HDMI / IO bracket | Card installed in PC |
+|---|---|
+| ![J6 HDMI / IO bracket](media/io_bracket_j6.jpg) | ![Card installed in PC](media/installed_j6_hdmi.jpg) |
 
 ---
 
