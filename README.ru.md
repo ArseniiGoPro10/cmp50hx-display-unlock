@@ -311,6 +311,25 @@ Replay волатилен в принципе (сброс драйвера ил�
 
 *Параметры экрана Windows: KG277R на дисплее 2 / NVIDIA GeForce RTX 2080 Ti (CMP 50HX), 2560×1440, 144 Гц, 8-бит RGB. В Диспетчере устройств NVIDIA без ошибок; GPU-Z показывает TU102, 10 ГБ GDDR6, 320-бит, драйвер 621.47.*
 
+### NVIDIA App (621.47): карта и дисплей распознаются
+
+<table>
+<tr>
+<td><img src="media/nvidia_app_system_cmp50hx_kg277r_1440p144.png" width="420" alt="NVIDIA App — Моя система: NVIDIA CMP 50HX, KG277R 2560x1440 рекомендуется | 144 Гц | макс. (32 бит)"></td>
+<td><img src="media/nvidia_app_displays_hdmi_kg277r_1440p144.png" width="420" alt="NVIDIA App — Дисплеи: 1 дисплей, KG277R, разъём HDMI — HDTV, 2560x1440 рекомендуется, 144 Гц, основной"></td>
+</tr>
+<tr>
+<td><img src="media/nvidia_app_performance_cmp50hx.png" width="420" alt="NVIDIA App — Производительность: 1875 МГц, 90 Вт, 50 °C, 1.043 В, 7000 МГц память, 1496 об/мин"></td>
+<td><img src="media/nvidia_app_graphics_cmp50hx.png" width="420" alt="NVIDIA App — Графика: назначение ГП для приложений = NVIDIA CMP 50HX"></td>
+</tr>
+<tr>
+<td><img src="media/nvidia_app_video.png" width="420" alt="NVIDIA App — Видео: RTX Video Super Resolution и HDR"></td>
+<td><img src="media/nvidia_app_advanced.png" width="420" alt="NVIDIA App — Система → Расширенные: режим отладки и счётчики производительности ГП"></td>
+</tr>
+</table>
+
+*NVIDIA App 621.47 (русский интерфейс) на Windows 11: «Моя система» показывает карту как **NVIDIA CMP 50HX** с **KG277R — 2560×1440 (рекомендуется) | 144 Гц | макс. (32 бит)**; «Дисплеи» — 1 дисплей, разъём **HDMI — HDTV**, 2560×1440 @ 144 Гц, основной. «Производительность»: 1875 МГц ядро, 90 Вт, 50 °C, 1.043 В, 7000 МГц память, 1496 об/мин. «Графика»: назначение ГП для приложений = NVIDIA CMP 50HX.*
+
 ### Фото железа
 
 **Лицевая сторона карты / кулер**

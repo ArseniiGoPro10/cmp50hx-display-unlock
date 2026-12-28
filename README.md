@@ -299,6 +299,25 @@ The replay is volatile in principle (a driver reset or GSP reload can reset `E8C
 
 *Windows display settings: KG277R on display 2 / NVIDIA GeForce RTX 2080 Ti (CMP 50HX), 2560×1440, 144 Hz, 8-bit RGB. Device Manager shows the NVIDIA adapter without errors; GPU-Z reports TU102, 10 GB GDDR6, 320-bit, driver 621.47.*
 
+### NVIDIA App (621.47): card and display recognized
+
+<table>
+<tr>
+<td><img src="media/nvidia_app_system_cmp50hx_kg277r_1440p144.png" width="420" alt="NVIDIA App — My System: NVIDIA CMP 50HX, KG277R 2560x1440 recommended | 144 Hz | max (32-bit)"></td>
+<td><img src="media/nvidia_app_displays_hdmi_kg277r_1440p144.png" width="420" alt="NVIDIA App — Displays: 1 display, KG277R, connector HDMI — HDTV, 2560x1440 recommended, 144 Hz, primary"></td>
+</tr>
+<tr>
+<td><img src="media/nvidia_app_performance_cmp50hx.png" width="420" alt="NVIDIA App — Performance: 1875 MHz, 90 W, 50 °C, 1.043 V, 7000 MHz memory, 1496 RPM fan"></td>
+<td><img src="media/nvidia_app_graphics_cmp50hx.png" width="420" alt="NVIDIA App — Graphics: preferred GPU for applications = NVIDIA CMP 50HX"></td>
+</tr>
+<tr>
+<td><img src="media/nvidia_app_video.png" width="420" alt="NVIDIA App — Video: RTX Video Super Resolution and HDR"></td>
+<td><img src="media/nvidia_app_advanced.png" width="420" alt="NVIDIA App — System > Advanced: debug mode and GPU performance counters"></td>
+</tr>
+</table>
+
+*NVIDIA App 621.47 (Russian UI) on Windows 11: My System lists the card as **NVIDIA CMP 50HX** with **KG277R — 2560×1440 (recommended) | 144 Hz | max (32-bit)**; Displays shows 1 display, connector **HDMI — HDTV**, 2560×1440 @ 144 Hz, primary. Performance tab: 1875 MHz core, 90 W, 50 °C, 1.043 V, 7000 MHz memory, 1496 RPM fan. Graphics tab: preferred GPU for applications = NVIDIA CMP 50HX.*
+
 ### Hardware photos
 
 **Card front / cooler**
