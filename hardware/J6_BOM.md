@@ -43,6 +43,60 @@ Temporary fix used: two 2 kΩ 0402 in parallel = 1.0 kΩ.
 - **Do not populate Q841, R1520, R1546** for the working configuration. `Q841` (plus `R1631` gate pull-up to 12 V and `R1543/R1526` to 3.3 V) pulls GPU AUX/strap pins high during power-on, preventing VBIOS POST (`GFW=0xBADF5108`, Windows Code 43). Q841 is AUX protection for the IFPC DP path, not needed for HDMI TMDS.
 - Keep DNP: `Q845`, `Q852`, `R1575`, `R1605`, `R1559`, `R1524`, `R1536`, `R1533`, `R1525`, `R1390`, `R4019`, `R1618`, `U819`, `U820`.
 
+## Complete final component status (working configuration)
+
+### Present / populate
+
+| Ref | Value | Role |
+|---|---|---|
+| **R1365** | **1.00 kΩ 0402** (two 2 kΩ parallel used) | **IFPC_RSET — critical PHY bias; DNP from factory, MUST add** |
+| J6 | HDMI 19-pin SMT connector | replaced with known-good connector |
+| Q851, Q860 | 2N7002 (`702`), SOT-23 | HDMI_PD_1 pulldown switch, HPD level shifter |
+| Q839, Q840 | 2N7002DW, SOT-363 | DDC pass/level-shift pair |
+| D816, D817 | BESD0P2RF-02LRH DFN1006 | DDC ESD (bidirectional, no polarity) |
+| C2080–C2087 | 0.1 µF 0402 X7R | TMDS AC coupling (8 pcs) |
+| R1621–R1628 | 5.6 Ω 0402 recommended; **temporary 0 Ω solder bridges used** | TMDS series damping (8 pcs) |
+| R1591–R1598 | 510 Ω 0402 | TMDS pulldowns (8 pcs) |
+| LB805–LB812 | BLM15AG601SN1D 0402 ferrite | TMDS pulldown bias beads (8 pcs) |
+| C2046, C2055 | 0.1 µF 0402 | DDC/AUX coupling |
+| C2054, C2056 | 10 nF 0402 | gate filter (Q841 side / Q839-Q840) |
+| C2121 | 100 pF 0402 | DDC_5V filter |
+| C2114, C2122 | 180 pF 0402 (ref 220 pF) | HPD filters |
+| R1582, R1583 | 2 kΩ 0402 | DDC pull-ups to DDC_5V |
+| R1589, R1590 | 100 kΩ 0402 | weak DDC bias |
+| R1566 | 10 kΩ 0402 | Q839/Q840 gate pull-up to 12 V (with R4030 divider) |
+| R4030 | 100 kΩ 0402 | Q839/Q840 gate pulldown |
+| R1543, R1526 | 10 kΩ 0402 | Q-side AUX bias to 3V3 |
+| R1631 | 10 kΩ 0402 | DP_AUX_PROT gate pull-up (present; Q841 side) |
+| R1647, R1648 | 100 kΩ 0402 | Q860 HPD gate bias |
+| **R1644** | **10 kΩ 0402** | Q860 drain pull-up to 1V8_AON (needed for HPD; restored) |
+| R1634 | 0 Ω 0603 | HPD series bridge |
+
+### Already on the CMP board (do not re-add)
+
+| Ref | Value | Role |
+|---|---|---|
+| U825 | SOT23-5 | DDC_5V load switch |
+| C2116 | 10 µF 0805 | DDC_5V bulk |
+| C2112 | 4.7 µF 0603 | DDC_5V bulk |
+| C2108 | 220 pF 0402 | DDC_5V filter |
+| R1612 | 0 Ω 0402 | DDC5V_EN link |
+| Q858, R1641, R1643 | present | DP/AUX protection & related; leave alone |
+
+### Deliberately removed / DNP
+
+| Ref | Reason |
+|---|---|
+| **Q841** | **removed** — pulls GPU AUX/strap pins via 12 V gate / 3V3 pull-ups and breaks boot (GFW 0xBADF5108 / Code 43) |
+| **R1520, R1546** | **removed** — 100 kΩ on GPU IFPC_AUX/AUX* pins; keep off with Q841 |
+| Q845, Q852 | not used |
+| R1575, R1605 | optional gate / DDC enable pull-ups; not needed |
+| R1559, R1524, R1536, R1533, R1525 | bypass links; DNP |
+| R1390, R4019, R1618 | alternate DDC_5V feed links; DNP |
+| U819, U820 | alternate power switches; absent / DNP |
+| R1367 | 1 kΩ IFPAB_RSET — other PHY, not needed for J6 |
+| R1368 | 1 kΩ IFPEF_RSET — **needed later for J3 DP (IFPE)**, not for J6 |
+
 ## J3 DP (future, not populated in this milestone)
 
 J3 is DP-E on IFPE link A; HPD = GPIO18 (`HOTPLUG_E`), AUX = AUX4 / CCB[7]. Needs J3 connector + full DP BOM and **R1368 (IFPEF_RSET)** for PHY bias. Goal: 2K 245 Hz via DP 1.4.
