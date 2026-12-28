@@ -2,6 +2,8 @@
 
 **First public display output on an NVIDIA CMP 50HX (TU102, `10de:1e09`).**
 
+[Русская версия](README.ru.md)
+
 ## Status (2026-12-28)
 
 - ✅ **HDMI (J6) is working right now: 2560×1440 @ 144 Hz** on Titan Army KG277R, driven by the CMP 50HX (TU102), with the original SPI VBIOS intact.
