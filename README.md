@@ -273,17 +273,21 @@ The replay is volatile (full reboot resets it). For permanent operation, either 
 
 ### Hardware photos
 
-| Card installed / J6 HDMI cable | PCB back side |
-|---|---|
-| ![Card installed with HDMI cable in J6](media/installed_j6_hdmi.jpg) | ![PCB back side](media/board_back.jpg) |
+**Card front / cooler**
 
-| PCB close-up | GPU front / cooler |
-|---|---|
-| ![PCB close-up](media/board_pcb.jpg) | ![Card front with cooler](media/card_front.jpg) |
+<p><img src="media/card_front.jpg" width="360" alt="CMP 50HX card front with triple-fan cooler"></p>
 
-| J6 HDMI / IO bracket | Card installed in PC |
-|---|---|
-| ![J6 HDMI / IO bracket](media/io_bracket_j6.jpg) | ![Card installed in PC](media/installed_j6_hdmi.jpg) |
+**PCB back side**
+
+<p><img src="media/board_back.jpg" width="760" alt="CMP 50HX PCB back side"></p>
+
+**Card installed in the PC, HDMI cable connected to J6**
+
+<p><img src="media/installed_j6_hdmi.jpg" width="760" alt="CMP 50HX installed in the PC with HDMI cable in J6"></p>
+
+**J6 HDMI on the IO bracket (card removed)**
+
+<p><img src="media/io_bracket_j6.jpg" width="360" alt="CMP 50HX IO bracket with added J6 HDMI connector"></p>
 
 ---
 
