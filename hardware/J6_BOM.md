@@ -97,6 +97,6 @@ Temporary fix used: two 2 kΩ 0402 in parallel = 1.0 kΩ.
 | R1367 | 1 kΩ IFPAB_RSET — other PHY, not needed for J6 |
 | R1368 | 1 kΩ IFPEF_RSET — **needed later for J3 DP (IFPE)**, not for J6 |
 
-## J3 DP (future, not populated in this milestone)
+## J3 DP (current work in progress — 2K 245 Hz target)
 
-J3 is DP-E on IFPE link A; HPD = GPIO18 (`HOTPLUG_E`), AUX = AUX4 / CCB[7]. Needs J3 connector + full DP BOM and **R1368 (IFPEF_RSET)** for PHY bias. Goal: 2K 245 Hz via DP 1.4.
+J3 is DP-E on IFPE link A; HPD = GPIO18 (`HOTPLUG_E`), AUX = AUX4 / CCB[7]. Needs J3 connector + full DP BOM and **R1368 (1 kΩ, `IFPEF_RSET`)** for IFPE PHY bias. This is the active next stage: HDMI J6 already works at **2560×1440 @ 144 Hz**, while J3 DP 1.4 is being prepared for **2K 245 Hz** (KG277R overclock mode).

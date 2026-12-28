@@ -2,6 +2,11 @@
 
 **First public display output on an NVIDIA CMP 50HX (TU102, `10de:1e09`).**
 
+## Status (2026-12-28)
+
+- ✅ **HDMI (J6) is working right now: 2560×1440 @ 144 Hz** on Titan Army KG277R, driven by the CMP 50HX (TU102), with the original SPI VBIOS intact.
+- 🚧 **Work in progress: DisplayPort (J3 / DP 1.4)** — the next goal is **2K 245 Hz** (KG277R overclock mode). This requires populating the J3 DP connector and its DP BOM, plus the IFPE PHY bias resistor **R1368 (1 kΩ, `IFPEF_RSET`)**. J6 HDMI already gives a working interim 2K 144 Hz output while DP is being developed.
+
 This repository documents how a display-less CMP 50HX mining card was made to output **2560×1440 @ 144 Hz over HDMI** on a **Titan Army KG277R** monitor, **without reflashing the SPI VBIOS and without patching `nvlddmkm.sys`**.
 
 The final working path is a combination of:
