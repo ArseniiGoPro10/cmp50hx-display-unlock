@@ -1,5 +1,10 @@
 # Windows scripts
 
+> [!WARNING]
+> **PCIe Gen3 x16 is experimental and currently degrades game performance — keep Gen2 x16 for now (2026-12-31).**
+> On the test unit, enabling Gen3 x16 (HS58 + `50HX Gen3 Auto`) caused a severe drop in the Bright Memory Infinite RT benchmark (2560×1440, RTX High, DLSS Performance): mean FPS fell from **66.80** (Gen2 x16, 68 SM) to **20.69** (Gen3 x16, same 68 SM). SM count (68), RT throughput (~8.3 G ray/s), DXR correctness, clocks (~1860 MHz / 150 W) and actual link training (Gen3 x16, GPU `LnkSta=0x1103`, root `0xd103`) all looked normal. Switching back to **Gen2 x16** (disable `50HX Gen3 Auto`, enable `50HX Gen2 Auto`) restored the benchmark to **mean 58.45 FPS at 2560×1440** and **89.32 FPS at 1920×1080** (residual variance is likely CPU/background load on the i5-6500 test system). **Root cause of the Gen3 slowdown is under investigation.** Until it is resolved, run **HS58 with Gen2** (`50HX Gen3 Auto` Disabled, `50HX Gen2 Auto` Ready) or HS57; do **not** leave `50HX Gen3 Auto` enabled.
+
+
 - `apply_vbios_override_stageA2_test.ps1` - apply VBIOS v2 override + Stage A2 RM keys (dry-run by default; `-Execute` to apply). VBIOS override v2 includes both J6 HDMI and J3 DP tables.
 - `rollback_vbios_override_test.ps1` - remove override/test keys, restore baseline.
 - `apply_stageC_gsp_modes_test.ps1` - experimental GSP mode switch; not needed for the working route (Default/HostRM gave Code 43 on 621.47).
