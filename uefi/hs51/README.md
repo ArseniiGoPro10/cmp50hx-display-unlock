@@ -7,6 +7,12 @@ entirely from the ESP once per boot. It is a port of the
 [CMP40HX-Unlock](https://github.com/PZH1gdmu/CMP40HX-Unlock) v3.0.0
 `unlock40x_v70.c` (MIT; license kept in `LICENSE-40HX-UNLOCK`) to the 50HX.
 
+> [!NOTE]
+> This README and `unlock50x_v1.c` in this folder are adapted from the public
+> `efi-unlock` directory of [xrip/cmp50hx-unlock](https://github.com/xrip/cmp50hx-unlock)
+> (MIT), itself a port of CMP40HX-Unlock v3.0.0. Thanks to xrip/nvlight and the
+> CMP40HX-Unlock authors; see the root README "Priority & credits" section.
+
 Status: **WORKING — proven live on real hardware and proven against the
 stock driver** (2026-09-10). See "Proof" below.
 
