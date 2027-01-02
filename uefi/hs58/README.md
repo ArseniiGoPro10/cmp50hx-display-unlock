@@ -7,6 +7,9 @@
 
 HS58 is the **HS57 68 SM** stack (J6 HDMI 144 Hz + J3 DisplayPort 1.4 200/245 Hz, RT cores, NVDEC/NVENC/NVJPG codecs, dynamic HDMI-audio BAR relay, GPC4 two-pass PCIe FLR) plus the **Gen3 capability fix** that lets Windows keep `LnkCap = 00453d03` (PCIe Gen3 x16) after the GPU/DRV initialization instead of clamping the card back to Gen2.
 
+> [!TIP]
+> **New project goal (2027-01-02): 70 SM by per-SM masking in defective TPCs.** Each defective TPC was found to contain **one bad SM + one healthy SM**; the next target is to disable **one SM in each defective TPC** and keep the healthy partner SM (68 → 70 SM). HS58 remains the current clean **68 SM** build; no working per-SM disable/floor-sweep mask is known yet (TU102 fuse docs list per-TPC bits; tested CWD/FE TPC controls drop both SMs).
+
 **Verified on the test unit (2026-12-31, cold boot with `BIOS = Gen3` and Intel iGPU connected at boot):**
 - **68 SM / 4352 CUDA cores / 68 RT cores**, device Code 0, J3 DP 2560×1440 @ 200 Hz restored automatically after Gen3 training.
 - Windows sees **GPU `CAP=00453d03`, `CAP2=0e`, `CTL2=0003`; root `CAP=0261ad03`, `CTL2=0043`**; `8841C=20b48d00`, `8C1C0=00130036`, `8C2C0=060731b2`, `8872C=0`, `21250/2157C/21580=0`.
